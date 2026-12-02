@@ -4,21 +4,16 @@ vlan
 
 Switch>enable
 Switch#configure terminal
-Switch(config)#vlan 2
+Switch(config)#vlan 10
 Switch(config-vlan)#name manager
 Switch(config-vlan)#exit
 Switch(config)#interface fa0/5
 Switch(config-if)#switchport mode access
-Switch(config-if)#switchport access vlan 2
-Switch(config-if)#exit
-Switch#show vlan
-**********with trunk***************
-livewire(config)#interface fa0/4
+Switch(config-if)#switchport access vlan 10
 livewire(config-if)#switchport mode trunk
-livewire(config-if)#switchport trunk native vlan 99
+livewire(config-if)#switchport trunk native vlan 10
 livewire(config-if)#switchport trunk allowed vlan 10,20,30,99
 livewire(config-if)#no shutdown
-livewire(config-if)#switchport  trunk native vlan 2
 livewire(config-if)#exit
 ---------------------------------------------------------------------
 port security:
