@@ -11,7 +11,6 @@ SSwitch> enable
 Switch# configure terminal
 Basic switch configuration
 Switch(config)# hostname SW1
-SW1(config)# enable secret class
 SW1(config)# interface vlan 1
 SW1(config-if)# ip address 192.168.1.1 255.255.255.0
 SW1(config-if)# no shutdown
@@ -58,5 +57,9 @@ If you want both Telnet and SSH to work, use:
 SW1(config)# line vty 0 4
 SW1(config-line)# login local
 SW1(config-line)# transport input telnet ssh
-
+----VERIFICATION COMMAND-------
 ssh -l admin 192.168.1.1
+show interfaces status
+show ip interface brief
+
+
