@@ -23,11 +23,15 @@ Switch(config)#interface fa0/2
 Switch(config-if)#switchport mode access
 Switch(config-if)#switchport port-security
 Switch(config-if)#switchport port-security maximum 1 (mac-address)
-Switch(config-if)#switchport port-security violation shutdown
 Switch(config-if)#switchport port-security mac-address  sticky
+Switch(config-if)#switchport port-security violation shutdown
 Switch(config-if)#exit
-Switch(config)#do show port-security
 Switch(config)#int fa0/2
 Switch(config-if)#shutdown
 Switch(config-if)#no shutdown
+-----------------verification command-----------------
+show port-security address
+show port-security
+show interfaces status
+show port-security interface fa0/1
 ------------------------------------------------------------------------
