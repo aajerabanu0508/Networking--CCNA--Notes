@@ -33,5 +33,7 @@ Switch(config-vlan)#vlan 30
 Switch(config-vlan)#exit
 Switch(config)#
 Switch(config)#do show vlan brief
+show vtp status
+
 ------------------------------------------------------------------
 
