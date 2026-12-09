@@ -11,19 +11,19 @@ Switch(config)# spanning-tree vlan 10 max-age 40
 ! STP BASIC CONFIGURATION
 ! ================================
 
-! Change Bridge Priority
+!! Change Bridge Priority
 Switch(config)# spanning-tree vlan 10 priority 150
 
 ! Change Interface Path Cost
 Switch(config-if)# spanning-tree cost 42
 
-! Make switch Root Bridge (Primary)
+!! Make switch Root Bridge (Primary)
 Switch(config)# spanning-tree vlan 10 root primary
 
-! Make switch Secondary Root Bridge
+!! Make switch Secondary Root Bridge
 Switch(config)# spanning-tree vlan 10 root secondary
 
-! Disable STP for VLAN 10
+!! Disable STP for VLAN 10
 Switch(config)# no spanning-tree vlan 10
 
 
@@ -31,7 +31,7 @@ Switch(config)# no spanning-tree vlan 10
 ! STP PORTFAST
 ! ================================
 
-Switch(config-if)# spanning-tree portfast
+!!Switch(config-if)# spanning-tree portfast
 
 
 ! ================================
@@ -60,3 +60,11 @@ Switch(config-if)# spanning-tree bpduguard enable
 
 ! BPDU Filter
 Switch(config-if)# spanning-tree bpdufilter enable
+
+
+!STP in vlan 
+Switch(config)#vlan 10
+Switch(config-vlan)#int fa0/2
+Switch(config-if)#switchport mode access
+Switch(config-if)#switchport access vlan 10
+Switch(config-if)#do show spanning-tree vlan 10 
