@@ -1,0 +1,200 @@
+Scenario: Connecting Two Company Branches
+A company has two office locations: Salem and Chennai. Each office has its own LAN, router and switch.
+
+Employees in both offices need to communicate with each other to share business information. Currently, both office networks are isolated.
+
+You are appointed as the network administrator. Configure the network to establish communication between the two offices using directly connected networks and static routing.
+medium.com
+
+
+Network requirements
+Required devices:
+- 2 Routers
+- 2 Switches
+- 4 PCs
+IP addressing plan
+Device	Interface	IP address
+R1	G0/0	192.168.1.1/24
+R1	G0/1	10.0.0.1/30
+R2	G0/0	192.168.2.1/24
+R2	G0/1	10.0.0.2/30
+PC1	NIC	192.168.1.10/24
+PC2	NIC	192.168.1.20/24
+PC3	NIC	192.168.2.10/24
+PC4	NIC	192.168.2.20/24
+Student requirements
+1. Create the network topology using the required devices.
+2. Connect PCs to switches.
+3. Connect switches to their respective routers.
+4. Establish a direct connection between R1 and R2.
+5. Configure IP addresses on all router interfaces.
+6. Configure the correct default gateway on all PCs.
+7. Configure static routes on both routers.
+8. Verify connectivity between both office networks.
+9. Display the routing table on both routers.
+Expected outcome
+Test	Expected result
+PC1 → PC2	Successful
+PC3 → PC4	Successful
+PC1 → PC3	Successful
+PC2 → PC4	Successful
+R1 → R2	Successful
+Static route verification	Correct routes displayed
+
+---------------------------------– Intermediate Level------------------------------------------------
+Scenario: Department Network – Head Office and Branch Office
+A company has two office locations. The Head Office contains HR and IT departments, while the Branch Office contains Finance and Training departments.
+
+The company wants to separate each department using VLANs.
+
+Employees in different departments must communicate through their routers. Both offices must also communicate with each other through static routing.
+
+You are responsible for designing and implementing the network.
+medium.com
+
+
+Required devices
+- 2 Routers
+- 4 Switches
+- 8 PCs
+IP addressing plan
+Department	VLAN	Network	Gateway
+Head Office HR	10	192.168.10.0/24	192.168.10.1
+Head Office IT	20	192.168.20.0/24	192.168.20.1
+Branch Finance	30	192.168.30.0/24	192.168.30.1
+Branch Training	40	192.168.40.0/24	192.168.40.1
+Router-to-router network: 10.0.0.0/30.
+Router	Interface	IP address
+R1	G0/1	10.0.0.1/30
+R2	G0/1	10.0.0.2/30
+Student requirements
+Switch configuration
+1. Create VLAN 10 and VLAN 20 at the Head Office.
+2. Create VLAN 30 and VLAN 40 at the Branch Office.
+3. Assign the correct switch ports to their respective VLANs.
+4. Configure trunk links between switches and routers.
+5. Verify VLAN membership.
+Router configuration
+6. Configure router-on-a-stick on both routers.
+7. Configure subinterfaces for the required VLANs.
+8. Configure 802.1Q encapsulation.
+9. Configure IP addresses on all subinterfaces.
+10. Configure the router-to-router connection.
+11. Configure static routes to reach remote department networks.
+12. Verify routing tables.
+Expected outcome
+Test	Expected result
+HR PC → HR PC	Successful
+IT PC → IT PC	Successful
+HR → IT	Successful
+Finance → Training	Successful
+HR → Finance	Successful
+IT → Training	Successful
+Head Office → Branch	Successful
+----------------------------------------------------------------------------------------------------------------------------------------------------
+
+Scenario: Enterprise Corporate Network Implementation
+A software company has three floors in its Head Office and one remote Branch Office.
+
+The company has four departments:
+- HR
+- IT
+- Finance
+- Training
+The organization wants a secure and reliable network infrastructure.
+
+Currently, employees are facing network connectivity issues. The IT department also wants centralized VLAN management, loop prevention and remote switch administration.
+
+You have been appointed as the network administrator. Design and implement the complete enterprise network.
+linkedin.com
+
+
+Required devices
+Device	Quantity
+Routers	2
+Switches	4
+PCs	12
+Server	1
+IP addressing plan
+Department	VLAN	Network
+HR	10	192.168.10.0/24
+IT	20	192.168.20.0/24
+Finance	30	192.168.30.0/24
+Training	40	192.168.40.0/24
+Management	99	192.168.99.0/24
+Branch	50	192.168.50.0/24
+Router gateways
+VLAN	Gateway
+10	192.168.10.1
+20	192.168.20.1
+30	192.168.30.1
+40	192.168.40.1
+99	192.168.99.1
+50	192.168.50.1
+Router connection
+Router	Interface	IP address
+R1	G0/1	10.0.0.1/30
+R2	G0/1	10.0.0.2/30
+Student requirements
+Part A – VLAN Configuration
+1. Create VLANs 10, 20, 30, 40 and 99.
+2. Assign department-specific switch ports.
+3. Configure trunk links between switches.
+4. Verify VLAN configuration.
+Part B – VTP Configuration
+5. Configure SW1 as VTP Server.
+6. Configure SW2, SW3 and SW4 as VTP Clients.
+7. Configure the same VTP domain and password.
+8. Verify VLAN propagation across switches.
+Part C – STP Configuration
+9. Configure SW1 as the root bridge for VLAN 10 and 20.
+10. Configure SW2 as the root bridge for VLAN 30 and 40.
+11. Create redundant switch links.
+12. Verify STP root bridge selection.
+13. Verify that redundant links do not create Layer 2 loops.
+14. Enable PortFast and BPDU Guard on end-device ports.
+Part D – Router Configuration
+15. Configure router-on-a-stick on R1.
+16. Configure the required subinterfaces.
+17. Configure 802.1Q encapsulation.
+18. Configure IP addresses for each VLAN.
+19. Configure the connection between R1 and R2.
+20. Configure the Branch Office LAN on R2.
+21. Configure static routes on both routers.
+Part E – Remote Management
+22. Assign management IP addresses to all switches using VLAN 99.
+23. Configure the switch default gateway.
+24. Enable Telnet access.
+25. Enable SSH version 2.
+26. Configure local username and password authentication.
+27. Verify remote switch access from an authorized management PC.
+Part F – Testing and Troubleshooting
+28. Verify inter-VLAN communication.
+29. Verify communication between Head Office and Branch Office.
+30. Verify VTP VLAN propagation.
+31. Verify STP root bridge selection.
+32. Test Telnet and SSH connectivity.
+33. Identify and resolve any network connectivity problems.
+______________________Expected outcome____________________
+Requirement	Expected outcome
+VLAN creation	All required VLANs created
+VLAN assignment	PCs belong to correct departments
+VTP	Client switches learn VLANs
+STP	Correct root bridge selection
+Redundant links	No Layer 2 switching loop
+Router-on-a-stick	Inter-VLAN routing works
+Static routing	Head Office and Branch communicate
+Telnet	Remote switch login succeeds
+SSH	Secure remote login succeeds
+Management VLAN	All switches remotely accessible from authorized management hosts
+Final connectivity tests
+Source	Destination	Expected
+HR PC	IT PC	Success
+HR PC	Finance PC	Success
+IT PC	Training PC	Success
+Finance PC	Branch PC	Success
+Branch PC	HR PC	Success
+Management PC	SW1	SSH success
+Management PC	SW2	Telnet success
+Management PC	SW3	SSH success
+Management PC	SW4	SSH success
