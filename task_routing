@@ -22,7 +22,7 @@ PC1	NIC	192.168.1.10/24
 PC2	NIC	192.168.1.20/24
 PC3	NIC	192.168.2.10/24
 PC4	NIC	192.168.2.20/24
-Student requirements
+--------- requirements
 1. Create the network topology using the required devices.
 2. Connect PCs to switches.
 3. Connect switches to their respective routers.
@@ -67,7 +67,7 @@ Router-to-router network: 10.0.0.0/30.
 Router	Interface	IP address
 R1	G0/1	10.0.0.1/30
 R2	G0/1	10.0.0.2/30
-Student requirements
+------------------- requirements
 Switch configuration
 1. Create VLAN 10 and VLAN 20 at the Head Office.
 2. Create VLAN 30 and VLAN 40 at the Branch Office.
@@ -135,7 +135,7 @@ Router connection
 Router	Interface	IP address
 R1	G0/1	10.0.0.1/30
 R2	G0/1	10.0.0.2/30
-Student requirements
+------------requirements
 Part A – VLAN Configuration
 1. Create VLANs 10, 20, 30, 40 and 99.
 2. Assign department-specific switch ports.
