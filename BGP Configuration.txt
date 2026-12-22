@@ -32,7 +32,7 @@ neighbor X remote-as DIFFERENT-AS
 
 IBGP:
 neighbor X remote-as SAME-AS
-Slide 10 — BGP Verification & Summary
+
 Verification Commands
 show ip bgp
 
