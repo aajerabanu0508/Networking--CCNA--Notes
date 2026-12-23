@@ -8,12 +8,12 @@ interface g0/0
  ip address 192.168.1.1 255.255.255.0
  no shutdown
 exit
-
+ntp master 3
 ntp server 192.168.1.10
 
 end
-clock timezone IST 5 30
-copy running-config startup-config
+
+
 Switch
 enable
 configure terminal
@@ -35,3 +35,7 @@ IP Address      : 192.168.1.10
 Subnet Mask     : 255.255.255.0
 Gateway         : 192.168.1.1
 NTP Service     : ON
+verification;
+show ntp associations
+show ntp status
+show clock
