@@ -6,12 +6,13 @@ R1 ─────────────────── R2
 R1:
 
 R1(config)# router bgp 100
-R1(config-router)# neighbor 10.0.0.2 remote-as 200
+R1(config-router)# neighbor 10.0.0.2 remote-as 200 (or) network 10.0.0.0 mask 255.0.0.0
 
 R2:
 
 R2(config)# router bgp 200
-R2(config-router)# neighbor 10.0.0.1 remote-as 100
+R2(config-router)# neighbor 10.0.0.1 remote-as 100(or) network 10.0.0.0 mask 255.0.0.0
+
 IBGP Example
 AS 100
 
@@ -35,6 +36,7 @@ neighbor X remote-as SAME-AS
 
 Verification Commands
 show ip bgp
+show ip route bgp
 
 View BGP table.
 
